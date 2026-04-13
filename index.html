@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CueBridge | License Your Music to Filmmakers</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* Reset & base */
+    *, *::before, *::after { box-sizing: border-box; }
+    body, html { margin: 0; padding: 0; background: #0D0D0D; color: #F5F0E8; font-family: 'Inter', sans-serif; line-height: 1.6; }
+    a { color: #B8956A; text-decoration: none; }
+    a:hover, button:hover { opacity: 0.85; cursor: pointer; }
+
+    /* Container and layout */
+    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    .center { text-align: center; }
+
+    /* Typography */
+    h1, h2, h3 { font-family: 'Cormorant Garamond', serif; font-weight: 700; margin-top: 0; }
+    h1 { font-size: 3.5rem; margin-bottom: 0.3em; }
+    h2 { font-size: 2.2rem; margin-bottom: 0.4em; }
+    h3 { font-size: 1.6rem; margin-bottom: 0.6em; }
+    p { font-size: 1rem; color: #F5F0E8; margin-top: 0; max-width: 650px; margin-left: auto; margin-right: auto; }
+
+    /* Buttons */
+    .btn {
+      background-color: #B8956A;
+      border: none;
+      color: #0D0D0D;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 12px 28px;
+      border-radius: 2px;
+      box-shadow: 0 0 30px rgba(184,149,106,0.1);
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      text-align: center;
+      display: inline-block;
+      margin-top: 1rem;
+      user-select: none;
+      text-decoration: none;
+    }
+    .btn:hover {
+      background-color: #a48257;
+      box-shadow: 0 0 30px rgba(184,149,106,0.15);
+    }
+
+    /* Header & nav */
+    header {
+      padding: 24px 20px;
+      max-width: 960px;
+      margin: 0 auto 2rem auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      user-select: none;
+    }
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #B8956A;
+      letter-spacing: 0.09em;
+      cursor: default;
+    }
+
+    /* Hero Section */
+    #hero {
+      padding: 4rem 20px 6rem 20px;
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 80px auto;
+    }
+    #hero p {
+      font-size: 1.25rem;
+      color: #7A715E;
+      margin-bottom: 1.8rem;
+    }
+    #hero .cta-btn {
+      font-size: 1.3rem;
+      padding: 14px 36px;
+    }
+
+    /* Two-sided value section */
+    #value-props {
+      display: flex;
+      max-width: 960px;
+      margin: 0 auto 80px auto;
+      gap: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .card {
+      background: #1A1A1A;
+      border-radius: 2px;
+      flex: 1 1 320px;
+      padding: 2rem 1.8rem;
+      box-shadow: 0 0 20px rgba(184,149,106,0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    .card h3 {
+      color: #B8956A;
+      margin-bottom: 1rem;
+    }
+    .card p {
+      flex-grow: 1;
+      color: #F5F0E8;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    /* How it works & Why CueBridge sections */
+    section.content-section {
+      max-width: 720px;
+      margin: 0 auto 80px auto;
+    }
+    section.content-section h2 {
+      margin-bottom: 1.4rem;
+      color: #B8956A;
+    }
+    section.content-section p {
+      font-size: 1.1rem;
+      color: #F5F0E8;
+      text-align: center;
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+
+    ul.values-list {
+      list-style-type: none;
+      padding-left: 0;
+      max-width: 400px;
+      margin: 1rem auto 0 auto;
+      text-align: left;
+      color: #F5F0E8;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    ul.values-list li {
+      padding-left: 1.8rem;
+      position: relative;
+      margin-bottom: 0.8rem;
+    }
+    ul.values-list li::before {
+      content: '–';
+      position: absolute;
+      left: 0;
+      color: #B8956A;
+      font-weight: bold;
+    }
+
+    /* Final CTA Section */
+    #final-cta {
+      padding: 4rem 20px 6rem 20px;
+      text-align: center;
+      background-color: #1A1A1A;
+      border-radius: 2px;
+      max-width: 720px;
+      margin: 0 auto 80px auto;
+      box-shadow: 0 0 30px rgba(184,149,106,0.15);
+    }
+    #final-cta h2 {
+      margin-bottom: 1rem;
+      font-size: 2.2rem;
+      color: #B8956A;
+    }
+    #final-cta p {
+      font-size: 1.1rem;
+      margin-bottom: 1.6rem;
+    }
+
+    /* Form styling */
+    form.waitlist-form {
+      display: flex;
+      flex-direction: column;
+      max-width: 400px;
+      margin: 0 auto;
+      gap: 1rem;
+    }
+    form.waitlist-form input[type="email"],
+    form.waitlist-form input[type="text"] {
+      padding: 10px 12px;
+      font-size: 1rem;
+      border-radius: 2px;
+      border: 1px solid #7A715E;
+      font-family: 'Inter', sans-serif;
+      background-color: #0D0D0D;
+      color: #F5F0E8;
+      transition: border-color 0.3s ease;
+    }
+    form.waitlist-form input[type="email"]:focus,
+    form.waitlist-form input[type="text"]:focus {
+      outline: none;
+      border-color: #B8956A;
+      box-shadow: 0 0 10px rgba(184,149,106,0.5);
+    }
+    form.waitlist-form button {
+      background-color: #B8956A;
+      border: none;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      color: #0D0D0D;
+      padding: 12px 20px;
+      border-radius: 2px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      box-shadow: 0 0 30px rgba(184,149,106,0.1);
+    }
+    form.waitlist-form button:hover {
+      background-color: #a48257;
+      box-shadow: 0 0 30px rgba(184,149,106,0.15);
+    }
+
+    /* Success message */
+    #submission-success {
+      margin-top: 1rem;
+      color: #B8956A;
+      font-weight: 600;
+      text-align: center;
+      font-size: 1rem;
+      display: none;
+    }
+
+    /* FAQ Section */
+    #faq {
+      max-width: 720px;
+      margin: 0 auto 80px auto;
+      color: #F5F0E8;
+    }
+    #faq h2 {
+      color: #B8956A;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    #faq details {
+      background: #1A1A1A;
+      border-radius: 2px;
+      padding: 1rem 1.5rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 0 15px rgba(184,149,106,0.07);
+      cursor: pointer;
+    }
+    #faq summary {
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      font-size: 1.05rem;
+      outline: none;
+      user-select: none;
+    }
+    #faq p {
+      font-weight: 400;
+      margin-top: 0.5rem;
+      color: #F5F0E8;
+    }
+
+    /* Responsive */
+    @media (max-width: 720px) {
+      h1 { font-size: 2.5rem; }
+      h2 { font-size: 1.8rem; }
+      #value-props { flex-direction: column; gap: 1.5rem; }
+      .card { flex: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo" aria-label="CueBridge logo">CueBridge</div>
+  </header>
+
+  <main>
+    <section id="hero" role="region" aria-labelledby="hero-title">
+      <h1 id="hero-title">License your music to filmmakers without the slow grind</h1>
+      <p>CueBridge helps indie musicians get their tracks in front of filmmakers who need ready-to-use music, and gives filmmakers a cleaner way to find and license songs fast.</p>
+      <a href="#waitlist" class="btn cta-btn">Submit Your Music</a>
+    </section>
+
+    <section id="value-props" role="region" aria-label="Value propositions for musicians and filmmakers">
+      <article class="card" aria-labelledby="musician-title">
+        <h3 id="musician-title">For Indie Musicians</h3>
+        <p>Your music should do more than sit in a folder. CueBridge gives indie artists a direct way to get heard by filmmakers actively looking for tracks they can use. No chasing random inboxes. No guessing whether the rights are clear. Just better access to real opportunities.</p>
+      </article>
+      <article class="card" aria-labelledby="filmmaker-title">
+        <h3 id="filmmaker-title">For Filmmakers</h3>
+        <p>Need the right track for a scene? CueBridge helps filmmakers find music that fits the mood and is ready to license. Search faster, compare better options, and move from temp music to real music without the usual clearance scramble.</p>
+      </article>
+    </section>
+
+    <section id="how-it-works" class="content-section" role="region" aria-labelledby="how-it-works-title">
+      <h2 id="how-it-works-title">How the Marketplace Works</h2>
+      <p>Musicians upload tracks, add details filmmakers need, and set licensing terms that are easy to understand. Filmmakers browse by mood, genre, scene fit, and rights, then request licenses directly from track pages. CueBridge simplifies the process to help both sides move from discovery to deal without friction.</p>
+    </section>
+
+    <section id="why-cuebridge" class="content-section" role="region" aria-labelledby="why-cuebridge-title">
+      <h2 id="why-cuebridge-title">Why CueBridge</h2>
+      <ul class="values-list">
+        <li>Built for indie musicians and independent filmmakers</li>
+        <li>Designed for clear licensing, not messy follow-up</li>
+        <li>Focused on placements that can actually happen</li>
+        <li>Simple enough to use quickly, serious enough to trust</li>
+      </ul>
+    </section>
+
+    <section id="final-cta" role="region" aria-labelledby="final-cta-title">
+      <h2 id="final-cta-title">Ready to turn great tracks into real screen time?</h2>
+      <p>Join CueBridge to submit music, browse for the right sound, and be first in line for early opportunities.</p>
+      <form id="waitlist" class="waitlist-form" aria-label="Join the CueBridge waitlist form">
+        <input type="text" id="artist-name" name="artistName" placeholder="Your name (optional)" autocomplete="name" />
+        <input type="email" id="email" name="email" placeholder="Your email address" autocomplete="email" required />
+        <button type="submit" aria-label="Submit your email to join waitlist">Join the Waitlist</button>
+        <div id="submission-success" role="alert">Thank you! You're on the waitlist.</div>
+      </form>
+    </section>
+
+    <section id="faq" role="region" aria-labelledby="faq-title">
+      <h2 id="faq-title">FAQ</h2>
+      <details open>
+        <summary>What kind of music fits CueBridge?</summary>
+        <p>Indie tracks that are emotionally clear, cinematic, and suitable for film placements work best. We focus on music that filmmakers can easily license for their projects.</p>
+      </details>
+      <details>
+        <summary>How does licensing work on CueBridge?</summary>
+        <p>Musicians set clear licensing terms on their tracks. Filmmakers request licenses through the platform, and CueBridge manages the connection to ensure clarity and simplicity for both sides.</p>
+      </details>
+      <details>
+        <summary>Can I submit unreleased music?</summary>
+        <p>Yes, you can submit finished or near-finished tracks whether released or unreleased. Control and clarity over rights is key.</p>
+      </details>
+      <details>
+        <summary>Who can join the waitlist?</summary>
+        <p>Anyone interested in early access, including indie musicians wanting placements and filmmakers seeking fresh music to license.</p>
+      </details>
+    </section>
+
+  </main>
+
+  <script>
+    const form = document.querySelector('.waitlist-form');
+    const successMessage = document.getElementById('submission-success');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      successMessage.style.display = 'none';
+      const artistName = form.artistName.value.trim();
+      const email = form.email.value.trim();
+
+      if (!email) {
+        alert('Please enter a valid email.');
+        return;
+      }
+
+      try {
+        const response = await fetch('https://app.baget.ai/api/leads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            companyId: 'd6678832-6b89-4049-856f-0c2d05b2b945',
+            email,
+            name: artistName || undefined
+          }),
+        });
+
+        if (response.ok) {
+          form.reset();
+          successMessage.style.display = 'block';
+        } else {
+          throw new Error('Failed to submit');
+        }
+      } catch (error) {
+        alert('Something went wrong. Please try again.');
+      }
+    });
+  </script>
+
+</body>
+</html>
