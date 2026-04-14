@@ -70,7 +70,8 @@
       padding: 4rem 20px 6rem 20px;
       text-align: center;
       max-width: 720px;
-      margin: 0 auto 80px auto;
+      margin: 0 auto 40px auto;
+      position: relative;
     }
     #hero p {
       font-size: 1.25rem;
@@ -80,6 +81,58 @@
     #hero .cta-btn {
       font-size: 1.3rem;
       padding: 14px 36px;
+      margin-bottom: 1rem;
+    }
+
+    /* Email capture form in hero */
+    #hero-form {
+      max-width: 420px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.8rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    #hero-form input[type="email"] {
+      flex: 1 0 240px;
+      padding: 12px 14px;
+      font-size: 1rem;
+      border-radius: 2px;
+      border: 1px solid #7A715E;
+      font-family: 'Inter', sans-serif;
+      background-color: #0D0D0D;
+      color: #F5F0E8;
+      transition: border-color 0.3s ease;
+    }
+    #hero-form input[type="email"]:focus {
+      outline: none;
+      border-color: #B8956A;
+      box-shadow: 0 0 10px rgba(184,149,106,0.5);
+    }
+    #hero-form button {
+      background-color: #B8956A;
+      border: none;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      color: #0D0D0D;
+      padding: 12px 24px;
+      border-radius: 2px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      box-shadow: 0 0 30px rgba(184,149,106,0.1);
+    }
+    #hero-form button:hover {
+      background-color: #a48257;
+      box-shadow: 0 0 30px rgba(184,149,106,0.15);
+    }
+
+    #hero-form-message {
+      margin-top: 0.8rem;
+      font-weight: 600;
+      text-align: center;
+      color: #B8956A;
+      display: none;
     }
 
     /* Two-sided value section */
@@ -276,7 +329,16 @@
     <section id="hero" role="region" aria-labelledby="hero-title">
       <h1 id="hero-title">License your music to filmmakers without the slow grind</h1>
       <p>CueBridge helps indie musicians get their tracks in front of filmmakers who need ready-to-use music, and gives filmmakers a cleaner way to find and license songs fast.</p>
-      <a href="#waitlist" class="btn cta-btn">Submit Your Music</a>
+      <a href="#waitlist" class="btn cta-btn" aria-label="Submit your music now">Submit Your Music</a>
+
+      <form id="hero-form" aria-label="Quick join form for early access">
+        <input type="email" id="hero-email" name="email" placeholder="Your email address" autocomplete="email" required aria-required="true" aria-describedby="hero-form-message" />
+        <button type="submit" aria-label="Join CueBridge early access">Get Early Access</button>
+      </form>
+      <div id="hero-form-message" role="alert" aria-live="polite"></div>
+      <p style="color:#7A715E; font-size:0.9rem; margin-top: 12px; max-width: 420px; margin-left:auto; margin-right:auto;">
+        Fast film licensing with curated indie tracks and clear rights for filmmakers and musicians.
+      </p>
     </section>
 
     <section id="value-props" role="region" aria-label="Value propositions for musicians and filmmakers">
@@ -339,6 +401,7 @@
   </main>
 
   <script>
+    // Waitlist form submission
     const form = document.querySelector('.waitlist-form');
     const successMessage = document.getElementById('submission-success');
 
@@ -372,6 +435,48 @@
         }
       } catch (error) {
         alert('Something went wrong. Please try again.');
+      }
+    });
+
+    // Hero form submission
+    const heroForm = document.getElementById('hero-form');
+    const heroEmailInput = heroForm.querySelector('input[name="email"]');
+    const heroFormMessage = document.getElementById('hero-form-message');
+
+    heroForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      heroFormMessage.style.display = 'none';
+
+      const email = heroEmailInput.value.trim();
+      if (!email) {
+        heroFormMessage.style.color = '#B86A6A'; // error red
+        heroFormMessage.textContent = 'Please enter a valid email address.';
+        heroFormMessage.style.display = 'block';
+        return;
+      }
+
+      try {
+        const response = await fetch('https://app.baget.ai/api/leads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            companyId: 'd6678832-6b89-4049-856f-0c2d05b2b945',
+            email,
+          }),
+        });
+
+        if (response.ok) {
+          heroForm.reset();
+          heroFormMessage.style.color = '#B8956A'; // muted gold
+          heroFormMessage.textContent = 'Thank you for joining early access!';
+          heroFormMessage.style.display = 'block';
+        } else {
+          throw new Error('Failed to submit');
+        }
+      } catch (error) {
+        heroFormMessage.style.color = '#B86A6A'; // error red
+        heroFormMessage.textContent = 'Oops, something went wrong. Please try again.';
+        heroFormMessage.style.display = 'block';
       }
     });
   </script>
